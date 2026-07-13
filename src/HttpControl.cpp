@@ -38,6 +38,9 @@ Arguments HttpControl::getLedProfileFullParameters()
     int triesCount = 0;
 
     http.begin(getCurrentLedProfileUrl + "?mac_address=" + baseMacString);
+    // Bound the request so a dead/half-open server can't stall the loop.
+    http.setConnectTimeout(2000);
+    http.setTimeout(2000);
 
     while(triesCount < MAX_TRIES_COUNT)
     {
